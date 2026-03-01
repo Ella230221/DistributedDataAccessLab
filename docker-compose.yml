@@ -1,0 +1,41 @@
+services:
+
+  customerservice:
+    container_name: customerservice
+    build:
+      context: ./CustomerService/CustomerService.Api
+    ports:
+      - "5001:8080"
+    volumes:
+      - ./CustomerService/CustomerService.Api/customers.db:/app/customers.db
+
+  orderservice:
+    container_name: orderservice
+    build:
+      context: ./OrderService/OrderService.Api
+    ports:
+      - "5002:8080"
+    depends_on:
+      - customerservice
+      - productservice
+      - inventoryservice
+    volumes:
+      - ./OrderService/OrderService.Api/orders.db:/app/orders.db
+
+  productservice:
+    container_name: productservice
+    build:
+      context: ./ProductService/ProductService.Api
+    ports:
+      - "5003:8080"
+    volumes:
+      - ./ProductService/ProductService.Api/products.db:/app/products.db
+
+  inventoryservice:
+    container_name: inventoryservice
+    build:
+      context: ./InventoryService/InventoryService.Api
+    ports:
+      - "5004:8080"
+    volumes:
+      - ./InventoryService/InventoryService.Api/inventory.db:/app/inventory.db
