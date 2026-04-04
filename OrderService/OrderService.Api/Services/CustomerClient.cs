@@ -14,8 +14,8 @@ public class CustomerClient : ICustomerClient
     public async Task<bool> CustomerExistsAsync(int customerId)
     {
         var response = await _httpClient
-            .GetAsync($"api/customers/{customerId}");
+            .GetAsync($"/api/customers/{customerId}");   // 🔥 加 /
 
-        return response.StatusCode == HttpStatusCode.OK;
+        return response.IsSuccessStatusCode;            // 🔥 推荐写法
     }
 }

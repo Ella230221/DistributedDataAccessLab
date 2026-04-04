@@ -14,8 +14,8 @@ public class ProductClient : IProductClient
     public async Task<bool> ProductExistsAsync(int productId)
     {
         var response = await _httpClient
-            .GetAsync($"api/products/{productId}");
+            .GetAsync($"/api/products/{productId}");   // 🔥 必须加 /
 
-        return response.StatusCode == HttpStatusCode.OK;
+        return response.IsSuccessStatusCode;          // 🔥 更标准
     }
 }

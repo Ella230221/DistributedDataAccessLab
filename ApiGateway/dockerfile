@@ -1,0 +1,25 @@
+# =========================
+# BUILD STAGE
+# =========================
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+# 🔥 先复制 csproj（利用缓存）
+COPY *.csproj ./
+RUN dotnet restore
+
+# 🔥 再复制全部代码
+COPY . .
+
+# 🔥 publish
+RUN dotnet publish -c Release -o /app/publish
+
+# =========================
+# RUNTIME STAGE
+# =========================
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+
+COPY --from=build /app/publish .
+
+ENTRYPOINT ["dotnet", "ApiGateway.dll"]
